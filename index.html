@@ -68,13 +68,13 @@
     <div class="emerald-line">============================================</div>
     <img src="8-the-final-adventure.png" id="siteLogoImg" alt="The Final Adventure Logo">
     <div class="title-main">The Final Adventure</div>
-    <div id="statusBadge" class="green">NIGHT PATROL & SYMBOLIZER DRAGON</div>
+    <div id="statusBadge" class="green">NIGHT SAFETY AND FIGHT</div>
     <div class="emerald-line">============================================</div>
   </div>
-  <div class="white">MISSION BRIEFING:</div>
+  <div class="white">MISSIONS BRIEFING:</div>
   <div class="gray">• Ep 1: Follow all 5 glowing forest lines—step off and wild animals attack!</div>
   <div class="gray">• Ep 2: Eliminate all 15 symbolized animals with your weapon.</div>
-  <div class="gray">• Ep 3: Defeat Symbolizer Dragon by solving 50 challenges from all 7 games in 4:00!</div>
+  <div class="gray">• Ep 3: Defeat Symbolizer Dragon by solving 50 ultimate challenges in 4:00!</div>
   <div class="emerald-line">--------------------------------------------</div>
   <div id="menuArea">
     <div class="pb-panel">
@@ -83,12 +83,12 @@
         <button class="menu-mini-btn" style="font-size:0.7rem; padding:2px 7px;" onclick="resetAllLocks()">LOCK ALL</button>
       </div>
       <div class="pb-row"><span>1. Forest Safety Check:</span><span id="pbEp1" class="cyan">--</span></div>
-      <div class="pb-row"><span>2. Forest's Liar Animal:</span><span id="pbEp2" class="yellow">--</span></div>
+      <div class="pb-row"><span>2. Forest's Symbolized Animal:</span><span id="pbEp2" class="yellow">--</span></div>
       <div class="pb-row"><span>3. Fight is The Solution (The Final):</span><span id="pbEp3" class="green">--</span></div>
     </div>
     <div class="ep-menu">
       <button id="btnEp1" class="ep-btn" onclick="startEp1()"><span>1. Forest Safety Check</span><span id="tagEp1" class="cyan">[5 STAGE PATHS] →</span></button>
-      <button id="btnEp2" class="ep-btn" onclick="startEp2()" disabled><span>2. Forest's Liar Animal</span><span id="tagEp2" class="yellow">[LOCKED]</span></button>
+      <button id="btnEp2" class="ep-btn" onclick="startEp2()" disabled><span>2. Forest's Symbolized Animal</span><span id="tagEp2" class="yellow">[LOCKED]</span></button>
       <button id="btnEp3" class="ep-btn boss" onclick="startEp3()" disabled><span>3. Fight is The Solution</span><span id="tagEp3" class="cyan">[LOCKED]</span></button>
     </div>
   </div>
@@ -98,13 +98,13 @@
     <canvas id="forestPathCanvas" width="640" height="300"></canvas>
   </div>
   <div id="ep2Box">
-    <div class="status-bar"><span>2. Forest's Liar Animal</span><span class="yellow">Kill the symbolized animals!</span><span id="ep2Stats" class="cyan">0 / 15</span><button class="menu-mini-btn" onclick="returnMenu()">MENU</button></div>
+    <div class="status-bar"><span>2. Forest's Symbolized Animal</span><span class="yellow">Kill the symbolized animals!</span><span id="ep2Stats" class="cyan">0 / 15</span><button class="menu-mini-btn" onclick="returnMenu()">MENU</button></div>
     <div id="huntArena"></div>
   </div>
   <div id="ep3Box">
     <div class="status-bar"><span>3. Fight is The Solution</span><span id="ep3Timer" class="red">TIME: 04:00</span><button class="menu-mini-btn" onclick="returnMenu()">MENU</button></div>
     <div class="boss-header-card">
-      <div class="boss-top-info"><span style="color:#60a5fa;">Symbolizer Dragon</span><span style="color:#38bdf8;">HP: <span id="hpNum">50</span> / 50</span></div>
+      <div class="boss-top-info"><span style="color:#60a5fa;">Symbolizer Dragon</span><span style="color:#38bdf8;">HP: <span id="hpNum">100</span> / 100</span></div>
       <div class="hp-wrap"><div id="dragonHpBar"></div></div>
       <canvas id="dragonCanvas" width="620" height="185"></canvas>
     </div>
@@ -151,12 +151,12 @@ function updateMenuLocks() {
   const t1 = document.getElementById('tagEp1'), t2 = document.getElementById('tagEp2'), t3 = document.getElementById('tagEp3');
   const cb = document.getElementById('secretCelebBtn');
   cb.disabled = !(allUnlocked && !celebUsedForever);
-  cb.textContent = celebUsedForever ? 'Celebrations here! [USED]' : (allUnlocked ? 'Celebrations here!' : 'Celebrations here! [LOCKED]');
+  cb.textContent = celebUsedForever ? 'Celebrations here! [ENOUGH!]' : (allUnlocked ? 'Celebrations here!' : 'Celebrations here! [LOCKED]');
   if (allUnlocked) { b1.disabled = b2.disabled = b3.disabled = false; t1.textContent = t2.textContent = t3.textContent = '[UNLOCKED] →'; return; }
   b1.disabled = currentStageLock !== 1; b2.disabled = currentStageLock !== 2; b3.disabled = currentStageLock !== 3;
-  t1.textContent = currentStageLock === 1 ? '[5 STAGE PATHS] →' : '[LOCKED]';
-  t2.textContent = currentStageLock === 2 ? '[HUNT 15] →' : '[LOCKED]';
-  t3.textContent = currentStageLock === 3 ? '[50 Q / 04:00] →' : '[LOCKED]';
+  t1.textContent = currentStageLock === 1 ? '[SURVIVING] →' : '[LOCKED]';
+  t2.textContent = currentStageLock === 2 ? '[HUNTING] →' : '[LOCKED]';
+  t3.textContent = currentStageLock === 3 ? '[FIGHTING] →' : '[LOCKED]';
 }
 
 let activeInterval = null, activeTimeout = null, countdownTimers = [], dragonAnimFrame = null;
