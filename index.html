@@ -242,7 +242,7 @@ pathCanvas.addEventListener('pointermove', e => {
     const prev = localStorage.getItem('finalAdvBest_ep1') ? parseFloat(localStorage.getItem('finalAdvBest_ep1')) : null;
     let rec = prev !== null ? 'Personal Best: ' + prev.toFixed(2) + 's' : '';
     if (prev === null || el < prev) { localStorage.setItem('finalAdvBest_ep1', el); rec = 'NEW PERSONAL BEST: ' + el.toFixed(2) + 's!'; }
-    saveProgression(2, false); showOutcome(true, 'EPISODE 1 CLEARED! (5 / 5)', 'Clear Time: ' + el.toFixed(2) + 's', rec, "NEXT: 2. Forest's Liar Animal →", startEp2); return;
+    saveProgression(2, false); showOutcome(true, 'EPISODE 1 CLEARED! (5 / 5)', 'Clear Time: ' + el.toFixed(2) + 's', rec, "NEXT: 2. Forest's Symbolized Animal →", startEp2); return;
   }
   let md = Infinity; for (let i=0; i<pathPoints.length-1; i++) md = Math.min(md, distSeg(pos, pathPoints[i], pathPoints[i+1]));
   if (md > 24) { isTracing = false; showOutcome(false, 'ATTACKED BY FOREST ANIMALS!', '(o.o) /\\___/\\ ~<==:>', '', 'RETRY 1. Forest Safety Check', startEp1); }
